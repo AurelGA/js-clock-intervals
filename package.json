@@ -1,0 +1,21 @@
+{
+  "name": "js-clock-intervals",
+  "version": "1.0.0",
+  "description": "A webpage that displays a ticking analog clock using JavaScript intervals.",
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "license": "GPL-3.0",
+  "devDependencies": {
+    "jest": "29.7.0",
+    "jest-environment-jsdom": "29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "collectCoverageFrom": [
+      "clock.js",
+      "clockALT.js"
+    ]
+  }
+}

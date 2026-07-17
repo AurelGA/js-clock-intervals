@@ -2,36 +2,41 @@
 console.log('hello, frontend!');
 //Clock rotation calc
 
-//set in action motion
-
-
-//current time
-
-
-const hourHand = document.getElementById('hour');
-const minuteHand = document.getElementById('minute');
-const secondHand = document.getElementById('second');
-
-/*The first argument is a callback function - it gets triggered every 1000 milliseconds (1 second), which is the second argument.*/
-setInterval(clockStart, 1000);
-
-
-function clockStart() {
-	let currentDate = new Date();
-	const secondsR = currentDate.getSeconds() / 60;
-	const minutesR = currentDate.getMinutes() / 60;
-	const hoursR = currentDate.getHours() / 12;
-
-
-
-	secondHand.style.transform = "rotate(" + (secondsR * 360) + "deg)";
-	minuteHand.style.transform = "rotate(" + (minutesR  * 360) + "deg)";
-	hourHand.style.transform = "rotate(" + (hoursR * 360) + "deg)";
+// Convert a time unit into how many degrees the corresponding hand should be
+// rotated around the clock face.
+function secondRotation(seconds) {
+	return (seconds / 60) * 360;
 }
 
+function minuteRotation(minutes) {
+	return (minutes / 60) * 360;
+}
 
+function hourRotation(hours) {
+	return (hours / 12) * 360;
+}
 
-clockStart();
+function clockStart() {
+	const hourHand = document.getElementById('hour');
+	const minuteHand = document.getElementById('minute');
+	const secondHand = document.getElementById('second');
+
+	const currentDate = new Date();
+
+	secondHand.style.transform = "rotate(" + secondRotation(currentDate.getSeconds()) + "deg)";
+	minuteHand.style.transform = "rotate(" + minuteRotation(currentDate.getMinutes()) + "deg)";
+	hourHand.style.transform = "rotate(" + hourRotation(currentDate.getHours()) + "deg)";
+}
+
+/*The first argument is a callback function - it gets triggered every 1000 milliseconds (1 second), which is the second argument.*/
+if (typeof document !== 'undefined' && document.getElementById && document.getElementById('clock')) {
+	setInterval(clockStart, 1000);
+	clockStart();
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+	module.exports = { secondRotation, minuteRotation, hourRotation, clockStart };
+}
 
 /*Change CSS values in JavaScript by getting reference to them through the DOM and setting a new value to their CSS properties:*/
 
@@ -59,5 +64,3 @@ setInterval(function(){
     console.log("TICK!");
  }, 1000);
 */
-
-
