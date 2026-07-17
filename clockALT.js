@@ -1,29 +1,58 @@
 
 console.log('hello, frontend!')
-const hourHand = document.getElementById('hour');
-const minuteHand = document.getElementById('minute');
-const secondHand = document.getElementById('second');
 
-/*The first argument is a callback function - it gets triggered every 1000 milliseconds (1 second), which is the second argument.*/
-setInterval(clockStart, 1000);
+function getClockHands() {
+	const hands = {
+		hour: document.getElementById('hour'),
+		minute: document.getElementById('minute'),
+		second: document.getElementById('second'),
+	};
 
+	const missing = Object.keys(hands).filter((id) => hands[id] === null);
+	if (missing.length > 0) {
+		throw new Error(
+			'Clock cannot start, missing DOM element(s) with id: ' + missing.join(', ')
+		);
+	}
 
-function clockStart() {
+	return hands;
+}
+
+function clockStart(hands) {
 	let currentDate = new Date();
 	const secondsR = currentDate.getSeconds() / 60;
 	const minutesR = currentDate.getMinutes() / 60;
 	const hoursR = currentDate.getHours() / 12;
 
-
-
-	secondHand.style.transform = "rotate(" + (secondsR * 360) + "deg)";
-	minuteHand.style.transform = "rotate(" + (minutesR  * 360) + "deg)";
-	hourHand.style.transform = "rotate(" + (hoursR * 360) + "deg)";
+	hands.second.style.transform = "rotate(" + (secondsR * 360) + "deg)";
+	hands.minute.style.transform = "rotate(" + (minutesR  * 360) + "deg)";
+	hands.hour.style.transform = "rotate(" + (hoursR * 360) + "deg)";
 }
 
+function startClock() {
+	const hands = getClockHands();
 
+	/*The first argument is a callback function - it gets triggered every 1000 milliseconds (1 second), which is the second argument.*/
+	const intervalId = setInterval(() => {
+		try {
+			clockStart(hands);
+		} catch (error) {
+			clearInterval(intervalId);
+			console.error('Clock stopped after an error while ticking:', error);
+		}
+	}, 1000);
 
-clockStart();
+	clockStart(hands);
+
+	return intervalId;
+}
+
+try {
+	startClock();
+} catch (error) {
+	console.error('Failed to start clock:', error);
+	throw error;
+}
 
 
 /*
